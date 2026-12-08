@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jusuf Viandra Prasetyoadi | IT & Creative Media Portfolio</title>
+    <meta name="description" content="Portofolio resmi Jusuf Viandra Prasetyoadi - S1 Teknologi Informasi, Creative Media Specialist (Photo, Video, Editing & Drone Pilot), serta Data & Administrasi.">
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#09090b',
+                            900: '#0f1015',
+                            800: '#18181b',
+                            700: '#27272a',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Subtle Grid Background */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism Card Effect */
+        .glass-card {
+            background: rgba(24, 24, 27, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(79, 70, 229, 0.18);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+    </style>
+</head>
+<body class="bg-dark-950 text-zinc-200 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 relative overflow-x-hidden">
+
+    <!-- Ambient Glow Effects -->
+    <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
+    <div class="fixed top-[-15%] left-[-10%] w-[450px] h-[450px] rounded-full bg-indigo-600/15 blur-[130px] pointer-events-none z-0 animate-pulse-slow"></div>
+    <div class="fixed bottom-[-15%] right-[-10%] w-[450px] h-[450px] rounded-full bg-cyan-500/10 blur-[130px] pointer-events-none z-0 animate-pulse-slow"></div>
+
+    <!-- Notification Toast (Replaces alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-zinc-900 border border-indigo-500/40 text-zinc-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+            <div class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                <i class="fa-solid fa-check text-sm"></i>
+            </div>
+            <span id="toast-message" class="text-sm font-medium">Berhasil disalin!</span>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full border-b border-zinc-800/80 bg-dark-950/80 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand / Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                    JV
+                </div>
+                <span class="font-semibold text-zinc-100 tracking-tight text-base sm:text-lg">
+                    Jusuf<span class="text-indigo-400">.viandra</span>
+                </span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
+                <a href="#tentang" class="hover:text-white transition-colors">Tentang & Pendidikan</a>
+                <a href="#keahlian" class="hover:text-white transition-colors">Keahlian</a>
+                <a href="#pengalaman" class="hover:text-white transition-colors">Pengalaman</a>
+                <a href="#karya" class="hover:text-white transition-colors">Proyek & Karya</a>
+                <a href="#sertifikat" class="hover:text-white transition-colors">Sertifikat</a>
+                <a href="#kontak" class="px-4 py-2 rounded-xl bg-zinc-100 text-zinc-950 font-semibold hover:bg-white transition-all shadow-sm">
+                    Kontak
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800 bg-dark-950/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-2">
+            <a href="#tentang" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm font-medium">Tentang & Pendidikan</a>
+            <a href="#keahlian" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm font-medium">Keahlian & Tools</a>
+            <a href="#pengalaman" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm font-medium">Pengalaman Kerja</a>
+            <a href="#karya" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm font-medium">Proyek & Karya</a>
+            <a href="#sertifikat" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm font-medium">Sertifikat & Lisensi</a>
+            <a href="#kontak" class="mobile-nav-link block px-3 py-2.5 rounded-xl bg-indigo-600 text-white text-center text-sm font-semibold mt-2">Hubungi Saya</a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- HERO SECTION -->
+        <section class="pt-12 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Intro & CTAs -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Availability & Location Pill -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs font-medium text-zinc-300">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Open to Work & Creative Projects</span>
+                        <span class="text-zinc-600">•</span>
+                        <span class="text-indigo-400 flex items-center gap-1">
+                            <i class="fa-solid fa-location-dot"></i> Banyumas, Jawa Tengah
+                        </span>
+                    </div>
+
+                    <!-- Headline -->
+                    <div class="space-y-3">
+                        <p class="text-sm sm:text-base font-mono text-indigo-400 tracking-wide">Halo, saya</p>
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+                            Jusuf Viandra <br class="hidden sm:block">
+                            <span class="bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-300 bg-clip-text text-transparent">
+                                Prasetyoadi
+                            </span>
+                        </h1>
+                        <p class="text-base sm:text-lg font-medium text-zinc-300 pt-1">
+                            IT Graduate &nbsp;|&nbsp; Creative Media Specialist (Photo, Video, Editing &amp; Drone Pilot) &nbsp;|&nbsp; Data &amp; Administration
+                        </p>
+                    </div>
+
+                    <!-- Short Bio -->
+                    <p class="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Lulusan S1 Teknologi Informasi dengan ketelitian tinggi dalam pencatatan data dan administrasi, serta berpengalaman di bidang produksi kreatif (Fotografi, Videografi, Video Editing, Motion Graphics, TikTok Affiliate, Video Pemasaran Cinematic, dan Pilot Drone) untuk menghasilkan konten visual yang menarik dan berdampak.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#karya" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white font-semibold text-sm shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition-all">
+                            <span>Lihat Karya &amp; Proyek</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="mailto:jusufviandra21@gmail.com" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-100 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-envelope text-indigo-400"></i>
+                            <span>jusufviandra21@gmail.com</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-zinc-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold text-white font-mono">S1 IT</div>
+                            <div class="text-xs text-zinc-400 mt-0.5">Amikom Purwokerto</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold text-cyan-400 font-mono">2.97<span class="text-xs text-zinc-500">/4.00</span></div>
+                            <div class="text-xs text-zinc-400 mt-0.5">IPK Akademik</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold text-indigo-400 font-mono">3+ Thn</div>
+                            <div class="text-xs text-zinc-400 mt-0.5">Media, Lapangan &amp; Admin</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Framed Portrait Container with Photo Upload Preview -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="relative w-full max-w-[340px] sm:max-w-[370px] animate-float">
+                        <!-- Decorative Backdrop Frame -->
+                        <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-indigo-500/30 via-cyan-500/20 to-amber-500/20 blur-xl"></div>
+                        
+                        <div class="relative glass-card rounded-3xl p-4 shadow-2xl">
+                            <!-- Portrait Aspect Container -->
+                            <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-gradient-to-b from-zinc-800 to-zinc-950 border border-zinc-700/70 flex items-center justify-center group">
+                                
+                                <!-- User Uploaded Photo Preview (Hidden until selected or loaded) -->
+                                 <!-- <img id="https://res.cloudinary.com/pknbi1mv/image/upload/f_auto,q_auto/Andraaa" src="" alt="Foto Profil Jusuf Viandra Prasetyoadi" class="hidden w-full h-full object-cover object-top"> -->
+
+                               
+                                 <!-- Clean Professional Black-Suit Vector Avatar Placeholder -->
+                                <div id="profile-svg-placeholder" class="w-full h-full flex flex-col items-center justify-between pt-4 px-4 bg-gradient-to-b from-zinc-900 via-zinc-900 to-black text-center">
+                                    <!-- <div class="px-3 py-1 rounded-full bg-zinc-800/90 border border-zinc-700 text-[11px] font-mono text-zinc-300">
+                                        Formal Portrait • Jas Hitam
+                                    </div> -->
+                                    
+                                    <!-- Stylized Black Suit Vector Silhouette -->
+                                     <img src="https://res.cloudinary.com/pknbi1mv/image/upload/v1796728597/Andraaa.jpg" src="" alt="Foto Profil Jusuf Viandra Prasetyoadi" class="w-full h-full object-cover object-top">
+
+                               
+                            
+                                 
+                                </div>
+
+                                <!-- Floating Badge Inside Frame -->
+                                <div class="absolute bottom-3 left-3 right-3 px-3.5 py-2.5 rounded-xl bg-dark-950/85 backdrop-blur-md border border-zinc-800 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-xs font-semibold text-white">Jusuf Viandra P.</p>
+                                        <p class="text-[11px] text-zinc-400">IT &amp; Creative Visuals</p>
+                                    </div>
+                                    <span class="px-2 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 text-[10px] font-mono font-semibold">
+                                        VERIFIED
+                                    </span>
+                            <!-- Interactive Photo Upload Button & Deployment Note -->
+                            <!-- <div class="mt-3 space-y-2">
+                                <label for="photo-upload-input" class="w-full cursor-pointer py-2.5 px-4 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 border border-zinc-700 text-zinc-200 text-xs font-medium flex items-center justify-center gap-2 transition-colors">
+                                    <i class="fa-solid fa-camera text-cyan-400"></i>
+                                    <span>Ganti Foto Profil (Jas Hitam)</span>
+                                </label>
+                                <input id="photo-upload-input" type="file" accept="image/*" class="hidden">
+                                <p class="text-[10px] text-zinc-500 text-center leading-relaxed">
+                                    Tips Deploy Vercel: Simpan foto jas hitam sebagai <code class="text-zinc-300 font-mono">Andraaa-jas.jpg</code> di folder proyek &amp; isi atribut <code class="text-zinc-300 font-mono">src</code> foto.
+                                </p>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ABOUT & EDUCATION SECTION -->
+        <section id="tentang" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-800/70">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-indigo-400">01 // Profil &amp; Akademik</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Tentang Saya &amp; Pendidikan</h2>
+                </div>
+                <p class="text-sm text-zinc-400 max-w-md">
+                    Kombinasi latar belakang Teknologi Informasi, ketelitian administrasi data, serta kreativitas produksi konten visual.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- About Card -->
+                <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium">
+                            <i class="fa-solid fa-user-tie"></i> Ringkasan Profesional
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Ketelitian Data Bertemu Kreativitas Visual</h3>
+                        <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+                            Saya adalah mahasiswa/lulusan <strong class="text-white">S1 Teknologi Informasi</strong> yang terbiasa bekerja dengan standar ketelitian tinggi dalam pencatatan data, pengolahan administrasi, serta pengelolaan basis data. Pengalaman bekerja di lingkungan pelayanan maupun proyek lapangan membentuk kemampuan komunikasi yang efektif, disiplin, dan tangguh di bawah tekanan.
+                        </p>
+                        <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                            Di sisi kreatif, saya aktif sebagai <strong class="text-zinc-200">Fotografer, Videografer, Editor, dan Pilot Drone</strong> yang konsisten menghasilkan konten visual komersial—termasuk video pemasaran <em class="text-zinc-200">cinematic</em> untuk Vape Store dan konten promosi TikTok Affiliate—menggunakan ekosistem Adobe Creative Cloud dan DaVinci Resolve.
+                        </p>
+                    </div>
+
+                    <!-- Highlight Badges -->
+                    <div class="pt-4 border-t border-zinc-800/80">
+                        <p class="text-xs font-mono text-zinc-500 uppercase mb-3">Fokus Utama</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-database"></i> IT &amp; Database
+                            </span>
+                            <span class="px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Creative Editing
+                            </span>
+                            <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-helicopter"></i> Aerial Drone Pilot
+                            </span>
+                            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-excel"></i> Data Administration
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Card -->
+                <div class="lg:col-span-5 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 rounded-bl-full pointer-events-none"></div>
+                    
+                    <div class="space-y-5">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-xl">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+
+                        <div>
+                            <span class="text-xs font-mono text-cyan-400">2022 – 2026</span>
+                            <h3 class="text-xl font-bold text-white mt-1">Universitas Amikom Purwokerto</h3>
+                            <p class="text-sm font-medium text-zinc-300 mt-1">Program Studi S1 Teknologi Informasi</p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-dark-950/80 border border-zinc-800 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-zinc-400">Indeks Prestasi Kumulatif (IPK)</p>
+                                <p class="text-xs text-zinc-500 mt-0.5">Skala 4.00</p>
+                            </div>
+                            <div class="text-2xl font-extrabold font-mono text-white">
+                                2.97 <span class="text-sm font-normal text-zinc-500">/ 4.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-zinc-800/80 text-xs text-zinc-400 space-y-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                            <span>Perancangan Sistem Informasi &amp; Basis Data Relasional</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                            <span>Pengolahan Data &amp; Rekayasa Perangkat Lunak</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS & TOOLS MATRIX SECTION -->
+        <section id="keahlian" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-800/70">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">02 // Kompetensi &amp; Perangkat</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Keahlian &amp; Tools Matrix</h2>
+                </div>
+                <p class="text-sm text-zinc-400 max-w-md">
+                    Perangkat lunak kreatif, sistem basis data, administrasi perkantoran, dan karakter kerja profesional.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Category 1: Creative & Video Production -->
+                <div class="glass-card rounded-2xl p-6 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center">
+                            <i class="fa-solid fa-film"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base">Creative &amp; Video Production</h3>
+                            <p class="text-xs text-zinc-400">Visual, Motion &amp; Aerial</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700/80 text-zinc-200 text-xs font-medium flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-blue-400"></span> Adobe Photoshop
+                        </span>
+                        <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700/80 text-zinc-200 text-xs font-medium flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-orange-400"></span> Adobe Illustrator
+                        </span>
+                        <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700/80 text-zinc-200 text-xs font-medium flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span> DaVinci Resolve
+                        </span>
+                        <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700/80 text-zinc-200 text-xs font-medium flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-purple-400"></span> Adobe After Effects
+                        </span>
+                        <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700/80 text-zinc-200 text-xs font-medium flex items-center gap-2">
+                            <i class="fa-solid fa-camera text-zinc-400 text-[11px]"></i> Photography &amp; Videography
+                        </span>
+                        <span class="px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs font-medium flex items-center gap-2">
+                            <i class="fa-solid fa-helicopter text-amber-400 text-[11px]"></i> Aerial Drone Pilot (Konten Kreatif &amp; Sinematik)
+                        </span>
+                        <span class="px-3 py-1.5 rounded-xl bg-pink-500/10 border border-pink-500/30 text-pink-200 text-xs font-medium flex items-center gap-2">
+                            <i class="fa-brands fa-tiktok text-pink-400 text-[11px]"></i> Konten Kreator &amp; Video TikTok Affiliate
+                        </span>
+                    </div>
+                </div>
+                        <span class="px-3 py-1.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-200 text-xs font-medium flex items-center gap-2">
+                            <i class="fa-brands fa-redhat text-red-400 text-[11px]"></i> Red Hat Enterprise Linux SysAdmin I (RH 124)
+                        </span>
+                        <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700/80 text-zinc-200 text-xs font-medium flex items-center gap-2">
+                            <i class="fa-solid fa-network-wired text-cyan-400 text-[11px]"></i> Cisco Networking
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Category 3: Soft Skills & Work Ethic -->
+                <div class="glass-card rounded-2xl p-6 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base">Soft Skills &amp; Etos Kerja</h3>
+                            <p class="text-xs text-zinc-400">Karakter &amp; Kolaborasi</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700/80 text-zinc-200 text-xs font-medium">Teliti terhadap Detail Pencatatan</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700/80 text-zinc-200 text-xs font-medium">Konsisten &amp; Kreatif</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700/80 text-zinc-200 text-xs font-medium">Jujur &amp; Disiplin</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700/80 text-zinc-200 text-xs font-medium">Komunikatif</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700/80 text-zinc-200 text-xs font-medium">Tahan Bekerja di Bawah Tekanan</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700/80 text-zinc-200 text-xs font-medium">Koordinasi Lintas Tim</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK & FIELD EXPERIENCE TIMELINE -->
+        <section id="pengalaman" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-800/70">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-indigo-400">03 // Rekam Jejak</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Pengalaman Kerja &amp; Kreatif</h2>
+                </div>
+                <p class="text-sm text-zinc-400 max-w-md">
+                    Perjalanan profesional lintas bidang mulai dari pembuatan konten TikTok Affiliate, produksi media &amp; drone, hingga koordinasi proyek lapangan.
+                </p>
+            </div>
+
+            <!-- Interactive Timeline -->
+            <div class="relative border-l-2 border-zinc-800 ml-3 sm:ml-6 space-y-8">
+                
+                <!-- Item 0A: Vape Store Marketing Video -->
+                <div class="relative pl-7 sm:pl-10 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-purple-500 ring-4 ring-dark-950 group-hover:scale-125 transition-transform"></span>
+                    <div class="glass-card rounded-2xl p-6 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Videografer &amp; Editor Konten Pemasaran — Vape Store</h3>
+                                <p class="text-xs text-purple-400 font-medium mt-0.5">Commercial &amp; Cinematic Product Video</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-xs font-mono text-zinc-300 w-fit">
+                                <i class="fa-regular fa-calendar text-purple-400"></i> 2026
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-zinc-300 list-disc list-inside marker:text-purple-400">
+                            <li>Memproduksi video promosi produk dan pemasaran <em class="text-white">cinematic</em> (<code class="text-xs font-mono text-purple-300">Pemasaran Model Cinematic.mp4</code>) untuk Vape Store guna meningkatkan daya tarik visual merek dan produk.</li>
+                            <li>Mengelola pengambilan gambar dinamis, pencahayaan dramatis, <em class="text-white">color grading</em> profesional menggunakan DaVinci Resolve, serta transisi dan efek visual di Adobe After Effects.</li>
+                        </ul>
+                        <div class="mt-4 pt-3 border-t border-zinc-800/80">
+                            <a href="https://drive.google.com/file/d/1K9rB7C3KgR-bJP13pEIBupcHj_hKww3Q/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-purple-300 hover:text-purple-200 transition-colors">
+                                <i class="fa-solid fa-play-circle"></i>
+                                <span>Tonton Hasil Video Pemasaran Vape Store (Google Drive)</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 0B: TikTok Affiliate Content Creator -->
+                <div class="relative pl-7 sm:pl-10 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-pink-500 ring-4 ring-dark-950 group-hover:scale-125 transition-transform"></span>
+                    <div class="glass-card rounded-2xl p-6 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Content Creator &amp; Video Editor — TikTok Affiliate</h3>
+                                <p class="text-xs text-pink-400 font-medium mt-0.5">Short-Form Video Production &amp; Conversion Editing</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-xs font-mono text-zinc-300 w-fit">
+                                <i class="fa-regular fa-calendar text-pink-400"></i> 2025 – 2026
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-zinc-300 list-disc list-inside marker:text-pink-400">
+                            <li>Merancang konsep visual, merekam, dan mengedit konten video promosi produk berkonversi tinggi untuk kebutuhan TikTok Affiliate.</li>
+                            <li>Menerapkan <em class="text-white">visual hook</em> pembuka yang kuat, ritme pemotongan dinamis, serta penataan warna dan audio agar meningkatkan retensi penonton.</li>
+                        </ul>
+                        <div class="mt-4 pt-3 border-t border-zinc-800/80">
+                            <a href="https://drive.google.com/drive/folders/1qc6otFUrfr2qONqGhrH3xR6J4wD0w8jQ?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-pink-300 hover:text-pink-200 transition-colors">
+                                <i class="fa-brands fa-google-drive"></i>
+                                <span>Lihat Folder Hasil Video TikTok Affiliate</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 0C: Adobe Photoshop Game Visual & UI Design -->
+                <div class="relative pl-7 sm:pl-10 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-500 ring-4 ring-dark-950 group-hover:scale-125 transition-transform"></span>
+                    <div class="glass-card rounded-2xl p-6 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Desain Grafis &amp; Manipulasi Visual Game — Adobe Photoshop</h3>
+                                <p class="text-xs text-blue-400 font-medium mt-0.5">Game UI, Custom Texture &amp; Visual Editing</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-xs font-mono text-zinc-300 w-fit">
+                                <i class="fa-solid fa-palette text-blue-400"></i> Creative Portfolio
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-zinc-300 list-disc list-inside marker:text-blue-400">
+                            <li>Merancang dan memodifikasi tampilan visual antarmuka game (<em class="text-white">Game UI &amp; Visual Showcase</em>), komposisi karakter, serta efek pencahayaan menggunakan <strong class="text-white">Adobe Photoshop</strong>.</li>
+                            <li>Melakukan manipulasi gambar beresolusi tinggi, penyesuaian warna, dan <em class="text-white">custom visual retouching</em> untuk kebutuhan tampilan dan presentasi konten game.</li>
+                        </ul>
+                        <div class="mt-4 pt-3 border-t border-zinc-800/80">
+                            <a href="https://drive.google.com/drive/folders/1JBq5TypUx5G69n8JTesvCjWUhqJO9IZt?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-blue-300 hover:text-blue-200 transition-colors">
+                                <i class="fa-brands fa-google-drive"></i>
+                                <span>Lihat Folder Hasil Photoshop Tampilan Game</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 1: Divisi Lapangan Surabaya -->
+                <div class="relative pl-7 sm:pl-10 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-dark-950 group-hover:scale-125 transition-transform"></span>
+                    <div class="glass-card rounded-2xl p-6 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Divisi Lapangan (Part-Time) – Surabaya</h3>
+                                <p class="text-xs text-indigo-400 font-medium mt-0.5">Proyek Infrastruktur &amp; Koordinasi Desa</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-xs font-mono text-zinc-300 w-fit">
+                                <i class="fa-regular fa-calendar text-indigo-400"></i> Februari 2025 – Juli 2025
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-zinc-300 list-disc list-inside marker:text-indigo-400">
+                            <li>Keterlibatan langsung dalam pelaksanaan proyek pembangunan jalan di Surabaya.</li>
+                            <li>Bekerja sama dengan pemerintahan desa dan tim lapangan untuk memastikan kelancaran koordinasi proyek serta pengenalan efektif antaranggota tim.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item 2: Downtown.soc -->
+                <div class="relative pl-7 sm:pl-10 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-dark-950 group-hover:scale-125 transition-transform"></span>
+                    <div class="glass-card rounded-2xl p-6 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Divisi Media (Part-Time) – Downtown.soc</h3>
+                                <p class="text-xs text-cyan-400 font-medium mt-0.5">Fotografer &amp; Videografer Event</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-xs font-mono text-zinc-300 w-fit">
+                                <i class="fa-regular fa-calendar text-cyan-400"></i> Januari 2025
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-zinc-300 list-disc list-inside marker:text-cyan-400">
+                            <li>Bertugas sebagai Fotografer dan Videografer khusus untuk event <span class="italic text-white">Moment Costume</span>.</li>
+                            <li>Berkoordinasi erat dengan tim kreatif Downtown.soc untuk menangkap momen terbaik sesuai timeline dan manajemen waktu acara.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item 3: Vamos -->
+                <div class="relative pl-7 sm:pl-10 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-amber-400 ring-4 ring-dark-950 group-hover:scale-125 transition-transform"></span>
+                    <div class="glass-card rounded-2xl p-6 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Divisi Media (Part-Time) – Vamos</h3>
+                                <p class="text-xs text-amber-400 font-medium mt-0.5">Produksi Visual &amp; Publikasi</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-xs font-mono text-zinc-300 w-fit">
+                                <i class="fa-regular fa-calendar text-amber-400"></i> Juli 2023 – Desember 2024
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-zinc-300 list-disc list-inside marker:text-amber-400">
+                            <li>Eksekusi produksi foto dan video untuk kebutuhan dokumentasi acara dan publikasi media.</li>
+                            <li>Berkolaborasi lintas divisi untuk memastikan kelancaran produksi, koordinasi tim, dan ketepatan jadwal acara.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item 4: Raacha and Gokana -->
+                <div class="relative pl-7 sm:pl-10 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-emerald-400 ring-4 ring-dark-950 group-hover:scale-125 transition-transform"></span>
+                    <div class="glass-card rounded-2xl p-6 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Waiters (Part-Time) – Raacha and Gokana</h3>
+                                <p class="text-xs text-emerald-400 font-medium mt-0.5">Hospitality &amp; Customer Service</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-xs font-mono text-zinc-300 w-fit">
+                                <i class="fa-regular fa-calendar text-emerald-400"></i> Mei 2022 – Mei 2023
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-zinc-300 list-disc list-inside marker:text-emerald-400">
+                            <li>Memberikan pelayanan prima kepada pelanggan dalam volume tinggi secara konsisten.</li>
+                            <li>Menjaga ketepatan pencatatan pesanan dan membangun komunikasi efektif demi kepuasan pelanggan.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FEATURED PROJECTS & CREATIVE SHOWCASE -->
+        <section id="karya" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-800/70">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">04 // Portofolio Pilihan</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Proyek &amp; Karya Kreatif</h2>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 w-fit" role="tablist">
+                    <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-indigo-600 text-white shadow">
+                        Semua
+                    </button>
+                    <button type="button" data-filter="creative" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all text-zinc-400 hover:text-white">
+                        Creative &amp; Video
+                    </button>
+                    <button type="button" data-filter="design" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all text-zinc-400 hover:text-white">
+                        Desain &amp; Photoshop
+                    </button>
+                    <button type="button" data-filter="it" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all text-zinc-400 hover:text-white">
+                        IT &amp; Database
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Project 00: Desain Tampilan & Visual Game — Adobe Photoshop -->
+                <article data-category="design" class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300">
+                    <div>
+                        <div class="h-44 bg-gradient-to-br from-blue-950/90 via-zinc-900 to-sky-950/70 p-6 flex flex-col justify-between border-b border-zinc-800 relative overflow-hidden">
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-lg bg-blue-500/20 border border-blue-500/30 text-blue-300 text-xs font-mono font-semibold">
+                                    Desain &amp; Photoshop
+                                </span>
+                                <span class="text-xs font-mono text-zinc-400">Game Visual UI</span>
+                            </div>
+                            <div class="relative z-10 flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-300 text-lg">
+                                    <i class="fa-solid fa-gamepad"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-zinc-400">Adobe Photoshop Showcase</p>
+                                    <p class="text-sm font-semibold text-white">Desain Tampilan &amp; Visual Game</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-wand-magic-sparkles text-7xl text-blue-500/10 absolute -bottom-3 -right-2 group-hover:scale-110 transition-transform"></i>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">
+                                Desain Tampilan &amp; Visual Game — Adobe Photoshop
+                            </h3>
+                            <p class="text-sm text-zinc-300 leading-relaxed">
+                                Kumpulan hasil karya editing dan desain tampilan visual game menggunakan <strong class="text-white">Adobe Photoshop</strong>, mencakup <strong class="text-white">custom visual retouching</strong>, manipulasi efek pencahayaan karakter, serta penataan komposisi tampilan game.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 space-y-3">
+                        <a href="https://drive.google.com/drive/folders/1JBq5TypUx5G69n8JTesvCjWUhqJO9IZt?usp=drive_link" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-blue-600/90 hover:bg-blue-500 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-lg shadow-blue-600/20">
+                            <i class="fa-brands fa-google-drive"></i>
+                            <span>Buka Folder Hasil Photoshop (Google Drive)</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <div class="grid grid-cols-3 gap-2">
+                            <a href="https://drive.google.com/file/d/1BQDvLLOfYSxPdfDSEhHJ-CmDSt4w0bQi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-mono text-zinc-300 hover:text-blue-300 text-center transition-colors">
+                                <i class="fa-regular fa-image text-[9px] mr-1"></i>Shot 01
+                            </a>
+                            <a href="https://drive.google.com/file/d/1BAOLVhplgVKH1LDGwibfqmz8yrNT-yyt/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-mono text-zinc-300 hover:text-blue-300 text-center transition-colors">
+                                <i class="fa-regular fa-image text-[9px] mr-1"></i>Shot 02
+                            </a>
+                            <a href="https://drive.google.com/file/d/1BWgc_IcsTfqCshjvsZOP8hiWay9ntM0F/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-mono text-zinc-300 hover:text-blue-300 text-center transition-colors">
+                                <i class="fa-regular fa-image text-[9px] mr-1"></i>Shot 03
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 0A: Video Pemasaran Cinematic — Vape Store -->
+                <article data-category="creative" class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300">
+                    <div>
+                        <div class="h-44 bg-gradient-to-br from-purple-950/85 via-zinc-900 to-indigo-950/70 p-6 flex flex-col justify-between border-b border-zinc-800 relative overflow-hidden">
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-300 text-xs font-mono font-semibold">
+                                    Creative &amp; Video
+                                </span>
+                                <span class="text-xs font-mono text-zinc-400">Commercial Cinematic</span>
+                            </div>
+                            <div class="relative z-10 flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300 text-lg">
+                                    <i class="fa-solid fa-film"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-zinc-400">Vape Store Marketing</p>
+                                    <p class="text-sm font-semibold text-white">Pemasaran Model Cinematic.mp4</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-clapperboard text-7xl text-purple-500/10 absolute -bottom-3 -right-2 group-hover:scale-110 transition-transform"></i>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-bold text-white group-hover:text-purple-400 transition-colors">
+                                Video Pemasaran Cinematic — Vape Store
+                            </h3>
+                            <p class="text-sm text-zinc-300 leading-relaxed">
+                                Video komersial pemasaran produk Vape Store dengan gaya <strong class="text-white">cinematic</strong>, pencahayaan dramatis, pergerakan kamera dinamis, <strong class="text-white">color grading DaVinci Resolve</strong>, serta efek transisi <strong class="text-white">Adobe After Effects</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 space-y-4">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-purple-300">Cinematic Video</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-cyan-300">DaVinci Resolve</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-indigo-300">After Effects</span>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1K9rB7C3KgR-bJP13pEIBupcHj_hKww3Q/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-purple-600/90 hover:bg-purple-500 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-lg shadow-purple-600/20">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Tonton Video di Google Drive</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 0B: Video Konten Promosi — TikTok Affiliate -->
+                <article data-category="creative" class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300">
+                    <div>
+                        <div class="h-44 bg-gradient-to-br from-pink-950/80 via-zinc-900 to-rose-950/60 p-6 flex flex-col justify-between border-b border-zinc-800 relative overflow-hidden">
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-lg bg-pink-500/20 border border-pink-500/30 text-pink-300 text-xs font-mono font-semibold">
+                                    Creative &amp; Video
+                                </span>
+                                <span class="text-xs font-mono text-zinc-400">TikTok Affiliate</span>
+                            </div>
+                            <div class="relative z-10 flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-pink-500/20 border border-pink-400/30 flex items-center justify-center text-pink-300 text-lg">
+                                    <i class="fa-brands fa-tiktok"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-zinc-400">Short-Form Commercial</p>
+                                    <p class="text-sm font-semibold text-white">Katalog Video Promosi Produk</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-video text-7xl text-pink-500/10 absolute -bottom-3 -right-2 group-hover:scale-110 transition-transform"></i>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-bold text-white group-hover:text-pink-400 transition-colors">
+                                Video Konten Promosi — TikTok Affiliate
+                            </h3>
+                            <p class="text-sm text-zinc-300 leading-relaxed">
+                                Kumpulan hasil produksi dan editing video promosi produk afiliasi dengan <strong class="text-white">hook visual kuat</strong>, ritme editing dinamis, dan penyampaian keunggulan produk yang persuasif untuk meningkatkan konversi.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 space-y-3">
+                        <a href="https://drive.google.com/drive/folders/1qc6otFUrfr2qONqGhrH3xR6J4wD0w8jQ?usp=drive_link" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-pink-600/90 hover:bg-pink-500 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all shadow-lg shadow-pink-600/20">
+                            <i class="fa-brands fa-google-drive"></i>
+                            <span>Buka Folder Google Drive (Semua Video)</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <div class="grid grid-cols-3 gap-2">
+                            <a href="https://drive.google.com/file/d/1KWzuhcfjM2Kf1ylnY9PjnJoBZojOvpoJ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-mono text-zinc-300 hover:text-pink-300 text-center transition-colors">
+                                <i class="fa-solid fa-play text-[9px] mr-1"></i>1004.mp4
+                            </a>
+                            <a href="https://drive.google.com/file/d/1sMTDEUIzX4AnFotfAJsWMbhkm9E0TNMB/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-mono text-zinc-300 hover:text-pink-300 text-center transition-colors">
+                                <i class="fa-solid fa-play text-[9px] mr-1"></i>1005.mp4
+                            </a>
+                            <a href="https://drive.google.com/file/d/1sVb4IJpL0u4TtEaXGg9EbMHsmVYWEEXq/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-mono text-zinc-300 hover:text-pink-300 text-center transition-colors">
+                                <i class="fa-solid fa-play text-[9px] mr-1"></i>1006.mp4
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 1: Website Rentalin (IT & Web) -->
+                <article data-category="it" class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300">
+                    <div>
+                        <!-- Visual Header Banner -->
+                        <div class="h-44 bg-gradient-to-br from-indigo-950 via-zinc-900 to-cyan-950 p-6 flex flex-col justify-between border-b border-zinc-800 relative overflow-hidden">
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-lg bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-mono font-semibold">
+                                    IT &amp; Database
+                                </span>
+                                <span class="text-xs font-mono text-zinc-400">Maret – Juli 2025</span>
+                            </div>
+                            <div class="relative z-10 flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300 text-lg">
+                                    <i class="fa-solid fa-database"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-zinc-400">Universitas Amikom Purwokerto</p>
+                                    <p class="text-sm font-semibold text-white">Rekayasa Perangkat Lunak</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-diagram-project text-7xl text-indigo-500/10 absolute -bottom-3 -right-2 group-hover:scale-110 transition-transform"></i>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors">
+                                Website Rentalin (Sistem Informasi Rental)
+                            </h3>
+                            <p class="text-sm text-zinc-300 leading-relaxed">
+                                Merancang struktur database relasional menggunakan <strong class="text-white">Entity Relationship Diagram (ERD)</strong> dan mengimplementasikannya pada <strong class="text-white">MySQL</strong>, termasuk proses migrasi, impor, dan pengelolaan data terstruktur dari <strong class="text-white">Microsoft Excel</strong> agar selaras dengan kebutuhan fungsional sistem.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-indigo-300">ERD Design</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-cyan-300">MySQL</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-emerald-300">Excel Data Migration</span>
+                    </div>
+                </article>
+
+                <!-- Project 2: Aerial Drone Cinematography -->
+                <article data-category="creative" class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300">
+                    <div>
+                        <div class="h-44 bg-gradient-to-br from-amber-950/70 via-zinc-900 to-zinc-950 p-6 flex flex-col justify-between border-b border-zinc-800 relative overflow-hidden">
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-mono font-semibold">
+                                    Creative &amp; Drone
+                                </span>
+                                <span class="text-xs font-mono text-zinc-400">Aerial Visuals</span>
+                            </div>
+                            <div class="relative z-10 flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300 text-lg">
+                                    <i class="fa-solid fa-helicopter"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-zinc-400">Flight Operation &amp; Framing</p>
+                                    <p class="text-sm font-semibold text-white">Cinematic Aerial Footage</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-compass text-7xl text-amber-500/10 absolute -bottom-3 -right-2 group-hover:scale-110 transition-transform"></i>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-bold text-white group-hover:text-amber-400 transition-colors">
+                                Aerial Drone Cinematography &amp; Content Creation
+                            </h3>
+                            <p class="text-sm text-zinc-300 leading-relaxed">
+                                Pengoperasian drone secara konsisten dan aman untuk pengambilan gambar udara sinematik, dokumentasi proyek lapangan, lanskap, serta pembuatan konten visual digital yang dinamis dan menarik perhatian audiens.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-amber-300">Drone Pilot</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-zinc-300">Aerial Cinematography</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-cyan-300">Content Creation</span>
+                    </div>
+                </article>
+
+                <!-- Project 3: Event Documentation Vamos & Downtown.soc -->
+                <article data-category="creative" class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300">
+                    <div>
+                        <div class="h-44 bg-gradient-to-br from-cyan-950/70 via-zinc-900 to-zinc-950 p-6 flex flex-col justify-between border-b border-zinc-800 relative overflow-hidden">
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-lg bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-semibold">
+                                    Creative &amp; Drone
+                                </span>
+                                <span class="text-xs font-mono text-zinc-400">2023 – 2025</span>
+                            </div>
+                            <div class="relative z-10 flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300 text-lg">
+                                    <i class="fa-solid fa-camera-retro"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-zinc-400">Vamos &amp; Downtown.soc</p>
+                                    <p class="text-sm font-semibold text-white">Event &amp; Moment Costume</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-aperture text-7xl text-cyan-500/10 absolute -bottom-3 -right-2 group-hover:scale-110 transition-transform"></i>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">
+                                Event Documentation: Vamos &amp; Downtown.soc (Moment Costume)
+                            </h3>
+                            <p class="text-sm text-zinc-300 leading-relaxed">
+                                Produksi fotografi dan videografi acara secara langsung, dilanjutkan dengan proses <strong class="text-white">color grading menggunakan DaVinci Resolve</strong>, serta visual retouching dan desain aset grafis menggunakan <strong class="text-white">Photoshop &amp; Illustrator</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-cyan-300">DaVinci Resolve</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-blue-300">Photoshop</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-orange-300">Illustrator</span>
+                    </div>
+                </article>
+
+                <!-- Project 4: Motion Graphics & Post-Production -->
+                <article data-category="creative" class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300">
+                    <div>
+                        <div class="h-44 bg-gradient-to-br from-purple-950/70 via-zinc-900 to-zinc-950 p-6 flex flex-col justify-between border-b border-zinc-800 relative overflow-hidden">
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-300 text-xs font-mono font-semibold">
+                                    Creative &amp; Drone
+                                </span>
+                                <span class="text-xs font-mono text-zinc-400">Post-Production</span>
+                            </div>
+                            <div class="relative z-10 flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300 text-lg">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-zinc-400">VFX, Motion &amp; Color</p>
+                                    <p class="text-sm font-semibold text-white">Digital Content Editing</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-clapperboard text-7xl text-purple-500/10 absolute -bottom-3 -right-2 group-hover:scale-110 transition-transform"></i>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-bold text-white group-hover:text-purple-400 transition-colors">
+                                Motion Graphics &amp; Post-Production Editing
+                            </h3>
+                            <p class="text-sm text-zinc-300 leading-relaxed">
+                                Pembuatan efek visual, animasi teks (kinetic typography), komposisi visual, dan transisi dinamis menggunakan <strong class="text-white">Adobe After Effects</strong> serta penyelarasan warna profesional di <strong class="text-white">DaVinci Resolve</strong> untuk konten digital.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-purple-300">After Effects</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-cyan-300">DaVinci Resolve</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-zinc-300">Motion Graphics</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS & CREDENTIALS SECTION -->
+        <section id="sertifikat" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-800/70">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-400">05 // Kredensial Resmi</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Sertifikat &amp; Lisensi</h2>
+                </div>
+                <p class="text-sm text-zinc-400 max-w-md">
+                    Sertifikasi kompetensi sistem operasi Linux, teknologi komputer, serta kemahiran bahasa Inggris yang terverifikasi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Certificate 1: Red Hat RH 124 -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-28 h-28 bg-red-500/10 rounded-bl-full pointer-events-none"></div>
+                    <div class="space-y-4">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/30 text-red-400 flex items-center justify-center text-2xl shrink-0">
+                                <i class="fa-brands fa-redhat"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-red-500/10 border border-red-500/25 text-red-300 text-[11px] font-mono font-semibold">
+                                RH 124
+                            </span>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-bold text-white leading-snug group-hover:text-red-400 transition-colors">
+                                Red Hat Enterprise Linux System Administration I
+                            </h3>
+                            <p class="text-xs font-medium text-zinc-400 mt-1">
+                                Universitas Amikom Purwokerto
+                            </p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-dark-950/80 border border-zinc-800/90 space-y-2 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-zinc-500">Nomor Sertifikat</span>
+                                <span class="font-mono text-zinc-200 font-medium">0225-002616</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-zinc-500">Tanggal Terbit</span>
+                                <span class="font-mono text-zinc-300">15 Februari 2025</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-5 mt-5 border-t border-zinc-800/80">
+                        <a href="https://drive.google.com/file/d/1EWZ4SMhQxM58q7heyu5oFXAXu-0DczTo/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-red-600/90 border border-zinc-700 hover:border-red-500 text-zinc-100 hover:text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-award text-red-400 group-hover:text-white"></i>
+                            <span>Lihat Sertifikat</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Certificate 2: TRUST Competency Certification -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-28 h-28 bg-cyan-500/10 rounded-bl-full pointer-events-none"></div>
+                    <div class="space-y-4">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-mono font-semibold">
+                                Skor: 86.00 / 100
+                            </span>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-bold text-white leading-snug group-hover:text-cyan-400 transition-colors">
+                                Sertifikat TRUST (Tech &amp; Computer Competency)
+                            </h3>
+                            <p class="text-xs font-medium text-zinc-400 mt-1">
+                                Kompetensi Teknologi Informasi &amp; Komputer
+                            </p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-dark-950/80 border border-zinc-800/90 space-y-2 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-zinc-500">Nomor Sertifikat</span>
+                                <span class="font-mono text-zinc-200 font-medium">25NL00260</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-zinc-500">Tanggal Terbit</span>
+                                <span class="font-mono text-zinc-300">20 Februari 2025</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-5 mt-5 border-t border-zinc-800/80">
+                        <a href="https://drive.google.com/file/d/1KRD6sQ0i9BJ24L_qPPwlD0xNRPWIBrLi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-cyan-600 border border-zinc-700 hover:border-cyan-500 text-zinc-100 hover:text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-certificate text-cyan-400 group-hover:text-white"></i>
+                            <span>Lihat Sertifikat</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Certificate 3: English Certification Program -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-28 h-28 bg-indigo-500/10 rounded-bl-full pointer-events-none"></div>
+                    <div class="space-y-4">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-language"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-[11px] font-mono font-semibold">
+                                VERIFIED
+                            </span>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-bold text-white leading-snug group-hover:text-indigo-400 transition-colors">
+                                English Certification Program
+                            </h3>
+                            <p class="text-xs font-medium text-zinc-400 mt-1">
+                                Universitas Amikom Purwokerto
+                            </p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-dark-950/80 border border-zinc-800/90 space-y-2 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-zinc-500">Nomor Sertifikat</span>
+                                <span class="font-mono text-zinc-200 font-medium">431</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-zinc-500">Tanggal Terbit</span>
+                                <span class="font-mono text-zinc-300">22 Februari 2025</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-5 mt-5 border-t border-zinc-800/80">
+                        <a href="https://drive.google.com/file/d/10BWCfcX_4cFxm3xdshJKrfaBJgmglMQd/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-indigo-600 border border-zinc-700 hover:border-indigo-500 text-zinc-100 hover:text-white text-xs font-semibold flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-file-circle-check text-indigo-400 group-hover:text-white"></i>
+                            <span>Lihat Sertifikat</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="kontak" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-800/70">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                    <div class="lg:col-span-6 space-y-4">
+                        <span class="text-xs font-mono uppercase tracking-widest text-indigo-400">06 // Mari Terhubung</span>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-white leading-tight">
+                            Siap Berkolaborasi dalam Proyek IT, Administrasi Data, maupun Produksi Kreatif.
+                        </h2>
+                        <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                            Silakan hubungi saya melalui email utama Gmail di bawah ini untuk kebutuhan rekrutmen, kolaborasi produksi video komersial, konten media sosial, atau pengelolaan administrasi data.
+                        </p>
+
+                        <!-- Primary Gmail Card -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-dark-950/90 border border-indigo-500/30 space-y-3">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 text-red-400 flex items-center justify-center text-lg">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-[11px] font-mono uppercase text-zinc-500">Kontak Utama (Gmail)</p>
+                                        <p class="text-sm sm:text-base font-semibold text-white select-all">jusufviandra21@gmail.com</p>
+                                    </div>
+                                </div>
+                                <!-- <div class="flex items-center gap-2">
+                                    <button type="button" id="copy-email-btn" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-zinc-200 flex items-center gap-1.5 transition-colors">
+                                        <i class="fa-regular fa-copy text-indigo-400"></i>
+                                        <span>Salin</span>
+                                    </button>
+                                    <a href="mailto:jusufviandra21@gmail.com" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white flex items-center gap-1.5 transition-colors">
+                                        <i class="fa-solid fa-paper-plane"></i>
+                                        <span>Kirim Email</span>
+                                    </a>
+                                </div> -->
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 text-xs text-zinc-400 pt-1">
+                            <i class="fa-solid fa-location-dot text-indigo-400"></i>
+                            <span>Domisili: Banyumas, Jawa Tengah • Siap Bekerja Onsite maupun Remote</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Direct Email Form -->
+                    <!-- <div class="lg:col-span-6">
+                        <form id="gmail-contact-form" class="p-6 rounded-2xl bg-dark-950/80 border border-zinc-800 space-y-4">
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <i class="fa-regular fa-paper-plane text-cyan-400"></i>
+                                <span>Kirim Pesan Langsung ke Gmail</span>
+                            </h3>
+                            <div>
+                                <label for="sender-name" class="block text-xs font-medium text-zinc-400 mb-1.5">Nama Anda / Perusahaan</label>
+                                <input id="sender-name" type="text" required placeholder="Contoh: Budi Santoso - HRD / Brand" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-indigo-500 focus:outline-none text-sm text-zinc-100 placeholder:text-zinc-600">
+                            </div>
+                            <div>
+                                <label for="sender-subject" class="block text-xs font-medium text-zinc-400 mb-1.5">Subjek</label>
+                                <input id="sender-subject" type="text" required placeholder="Contoh: Tawaran Kerja / Proyek Video Pemasaran" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-indigo-500 focus:outline-none text-sm text-zinc-100 placeholder:text-zinc-600">
+                            </div>
+                            <div>
+                                <label for="sender-message" class="block text-xs font-medium text-zinc-400 mb-1.5">Isi Pesan</label>
+                                <textarea id="sender-message" rows="3" required placeholder="Tuliskan detail kebutuhan atau tawaran kerja sama Anda..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-indigo-500 focus:outline-none text-sm text-zinc-100 placeholder:text-zinc-600"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-indigo-600/20">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                                <span>Buka &amp; Kirim via Gmail</span>
+                            </button>
+                        </form>
+                    </div> -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 border-t border-zinc-800/80 py-8 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+            <p>© 2026 <strong class="text-zinc-300">Jusuf Viandra Prasetyoadi</strong>. All rights reserved.</p>
+            <a href="mailto:jusufviandra21@gmail.com" class="text-zinc-400 hover:text-indigo-400 transition-colors flex items-center gap-1.5">
+                <i class="fa-solid fa-envelope"></i>
+                <span>jusufviandra21@gmail.com</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Helper: Show Toast Notification
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            let toastTimeout;
+
+            function showToast(message) {
+                if (!toast || !toastMessage) return;
+                toastMessage.textContent = message;
+                toast.classList.remove('translate-y-24', 'opacity-0');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.add('translate-y-24', 'opacity-0');
+                }, 3200);
+            }
+
+            // 1. Mobile Navigation Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileNavLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 2. Live Profile Photo Upload Preview
+            const photoInput = document.getElementById('photo-upload-input');
+            const previewImg = document.getElementById('profile-preview-img');
+            const svgPlaceholder = document.getElementById('profile-svg-placeholder');
+
+            if (photoInput && previewImg && svgPlaceholder) {
+                photoInput.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (event) => {
+                            previewImg.src = event.target.result;
+                            previewImg.classList.remove('hidden');
+                            svgPlaceholder.classList.add('hidden');
+                            showToast('Foto profil berhasil diperbarui!');
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+
+            // 3. Portfolio Category Filter
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => {
+                        b.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow');
+                        b.classList.add('text-zinc-400');
+                    });
+                    btn.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow');
+                    btn.classList.remove('text-zinc-400');
+
+                    const selectedCategory = btn.getAttribute('data-filter');
+
+                    projectCards.forEach(card => {
+                        const cardCategory = card.getAttribute('data-category');
+                        if (selectedCategory === 'all' || cardCategory === selectedCategory) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 4. Copy Email to Clipboard
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            if (copyEmailBtn) {
+                copyEmailBtn.addEventListener('click', () => {
+                    const emailText = 'jusufviandra21@gmail.com';
+                    const tempInput = document.createElement('input');
+                    tempInput.value = emailText;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast('Email jusufviandra21@gmail.com berhasil disalin!');
+                    } catch (err) {
+                        showToast('Gagal menyalin email.');
+                    }
+                    document.body.removeChild(tempInput);
+                });
+            }
+
+            // 5. Gmail Compose Form Handler
+            const gmailForm = document.getElementById('gmail-contact-form');
+            if (gmailForm) {
+                gmailForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('sender-name').value.trim();
+                    const subject = document.getElementById('sender-subject').value.trim();
+                    const message = document.getElementById('sender-message').value.trim();
+
+                    const mailtoSubject = encodeURIComponent(`[Portofolio] ${subject} - dari ${name}`);
+                    const mailtoBody = encodeURIComponent(`Halo Jusuf Viandra Prasetyoadi,\n\nNama: ${name}\n\n${message}`);
+                    window.location.href = `mailto:jusufviandra21@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+                    showToast('Membuka aplikasi email untuk mengirim pesan...');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
